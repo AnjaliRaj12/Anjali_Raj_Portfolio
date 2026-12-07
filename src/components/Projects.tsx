@@ -1,0 +1,152 @@
+import { ParallaxPlanesProjects } from "./three/ParallaxPlanesProjects";
+
+type Project = {
+  num: string;
+  kind: string;
+  title: string;
+  desc: string;
+  feats: string[];
+  techs: string[];
+  bar: string;
+  glow: string;
+  link: string;
+  techTone: "gold" | "teal";
+};
+
+const primaryProjects: Project[] = [
+  {
+    num: "PROJECT 01",
+    kind: "BUSINESS INTELLIGENCE · CAPSTONE",
+    title: "E-COMMERCE SALES & CUSTOMER ANALYTICS DASHBOARD",
+    desc: "End-to-end analytics on a 99K+ order Brazilian e-commerce dataset — cleaning, SQL modeling, Python EDA, and an interactive Power BI dashboard surfacing R$15M in tracked revenue.",
+    feats: [
+      "Cleaned & structured 99K+ orders across 5 relational tables in Excel — resolved duplicates, nulls, and format issues",
+      "SQL (MySQL) with joins, aggregations & CASE logic → top 10 revenue products, 96K+ customers segmented new vs. repeat",
+    ],
+    techs: ["Excel", "MySQL", "Python", "Pandas", "Matplotlib", "Power BI", "DAX"],
+    bar: "linear-gradient(90deg, #c8a96e, #e8c97e)",
+    glow: "oklch(0.74 0.09 80 / 0.22)",
+    link: "https://github.com/AnjaliRaj12/ecommerce-sales-analytics",
+    techTone: "gold",
+  },
+  {
+    num: "PROJECT 02",
+    kind: "DEVELOPER TOOL · CHROME EXTENSION",
+    title: "SMARTCONTEXT — BROWSER CONTEXT RESTORER",
+    desc: "A developer-productivity Chrome extension that captures and restores complete browser context — tabs, scroll positions, and text highlights — with a lightweight local FastAPI backend.",
+    feats: [
+      "Scroll & highlight restoration implemented with the chrome.scripting API",
+      "Local FastAPI (Python) server persists saved contexts to disk",
+    ],
+    techs: ["JavaScript", "HTML/CSS", "Chrome APIs (MV3)", "Python", "FastAPI"],
+    bar: "linear-gradient(90deg, #7eb8a4, #4ade80)",
+    glow: "oklch(0.74 0.06 175 / 0.2)",
+    link: "https://github.com/AnjaliRaj12/SmartContext-Extension",
+    techTone: "teal",
+  },
+];
+
+const sideProject = {
+  title: "Navix — Transport Fare Comparison Platform",
+  stack: "Next.js · React · TypeScript",
+  link: "https://github.com/AnjaliRaj12",
+};
+
+export function Projects() {
+  return (
+    <section
+      id="projects"
+      className="relative z-10 py-32 px-6 md:px-16 border-t border-border overflow-hidden"
+    >
+      <ParallaxPlanesProjects />
+
+      <div className="reveal relative">
+        <div className="text-eyebrow text-gold/80">Work</div>
+        <h2 className="font-display text-4xl md:text-6xl mt-2">SELECTED PROJECTS</h2>
+      </div>
+
+      <div className="mt-14 grid grid-cols-1 lg:grid-cols-2 gap-7 relative">
+        {primaryProjects.map((p) => (
+          <article
+            key={p.num}
+            data-cursor="hover"
+            className="reveal relative overflow-hidden border border-border bg-card/60 backdrop-blur-md rounded-sm group transition-all hover:border-gold/30"
+            style={{ boxShadow: `0 30px 80px -40px ${p.glow}` } as React.CSSProperties}
+          >
+            <div
+              className="absolute -inset-px opacity-0 group-hover:opacity-100 transition-opacity blur-2xl -z-10"
+              style={{ background: `radial-gradient(circle at 30% 0%, ${p.glow}, transparent 60%)` }}
+            />
+            <div className="h-[3px]" style={{ background: p.bar }} />
+            <div className="p-7 md:p-9">
+              <div className="text-[0.6rem] tracking-[0.22em] uppercase text-muted-foreground">
+                {p.num} · {p.kind}
+              </div>
+              <h3 className="mt-3 font-display text-2xl md:text-3xl leading-tight">{p.title}</h3>
+              <p className="mt-4 text-sm text-foreground/80 leading-relaxed">{p.desc}</p>
+              <ul className="mt-5 space-y-2.5">
+                {p.feats.map((f) => (
+                  <li key={f} className="flex gap-2 text-[0.78rem] text-foreground/85 leading-relaxed">
+                    <span className="text-gold mt-0.5">▸</span>
+                    <span>{f}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-7 flex items-center justify-between flex-wrap gap-3 pt-5 border-t border-border">
+                <div className="flex flex-wrap gap-2">
+                  {p.techs.map((t) => (
+                    <span
+                      key={t}
+                      className={`px-2.5 py-1 text-[0.65rem] tracking-wide border rounded-sm ${
+                        p.techTone === "teal"
+                          ? "border-teal/30 bg-teal/10 text-teal"
+                          : "border-gold/30 bg-gold/10 text-gold"
+                      }`}
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+                <a
+                  href={p.link}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="px-4 py-2 border border-gold/35 text-gold text-[0.68rem] tracking-[0.16em] uppercase rounded-sm hover:bg-gold/10 hover:border-gold/60 transition-all"
+                >
+                  GitHub ↗
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      {/* Side project — minimal footprint */}
+      <div className="reveal relative mt-8 max-w-3xl">
+        <a
+          href={sideProject.link}
+          target="_blank"
+          rel="noreferrer"
+          data-cursor="hover"
+          className="group flex items-center justify-between gap-6 px-5 py-4 border border-border/70 bg-card/30 backdrop-blur-md rounded-sm hover:border-gold/30 transition-all"
+        >
+          <div className="flex items-center gap-4 min-w-0">
+            <span className="text-[0.55rem] tracking-[0.22em] uppercase text-gold/60 whitespace-nowrap">
+              Side Project
+            </span>
+            <span className="h-4 w-px bg-border" />
+            <span className="text-[0.82rem] text-foreground/85 truncate">
+              {sideProject.title}
+            </span>
+            <span className="hidden md:inline text-[0.65rem] font-serif-i text-muted-foreground truncate">
+              — {sideProject.stack}
+            </span>
+          </div>
+          <span className="text-[0.7rem] tracking-[0.16em] uppercase text-muted-foreground group-hover:text-gold transition-colors">
+            ↗
+          </span>
+        </a>
+      </div>
+    </section>
+  );
+}

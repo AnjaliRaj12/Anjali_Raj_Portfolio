@@ -1,0 +1,154 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Anjali Raj Portfolio — Luxury Dark Design System
+ * Gold #c8a96e on near-black #050507. All colors in oklch.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-teal: var(--teal);
+  --color-surface: var(--surface);
+  --color-dim: var(--dim);
+
+  --font-display: "Bebas Neue", sans-serif;
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Outfit", sans-serif;
+}
+
+:root {
+  --radius: 0.375rem;
+
+  /* near-black #050507 */
+  --background: oklch(0.07 0.005 270);
+  /* warm off-white #f5f0ea */
+  --foreground: oklch(0.95 0.012 75);
+
+  --card: oklch(0.09 0.006 270);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.09 0.006 270);
+  --popover-foreground: var(--foreground);
+
+  /* gold #c8a96e */
+  --primary: oklch(0.74 0.09 80);
+  --primary-foreground: oklch(0.1 0.005 270);
+
+  --secondary: oklch(0.14 0.008 270);
+  --secondary-foreground: var(--foreground);
+
+  --muted: oklch(0.14 0.008 270);
+  --muted-foreground: oklch(0.95 0.012 75 / 0.62);
+
+  --accent: oklch(0.14 0.008 270);
+  --accent-foreground: var(--foreground);
+
+  --destructive: oklch(0.6 0.22 25);
+  --destructive-foreground: var(--foreground);
+
+  --border: oklch(0.95 0.012 75 / 0.07);
+  --input: oklch(0.95 0.012 75 / 0.07);
+  --ring: var(--primary);
+
+  /* Brand extras */
+  --gold: oklch(0.74 0.09 80);
+  --gold-soft: oklch(0.74 0.09 80 / 0.12);
+  --teal: oklch(0.74 0.06 175);
+  --surface: oklch(1 0 0 / 0.025);
+  --dim: oklch(0.95 0.012 75 / 0.34);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: oklch(0.74 0.09 80 / 0.3) oklch(0.07 0.005 270);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    body { cursor: none; }
+  }
+
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-thumb { background: oklch(0.74 0.09 80 / 0.3); }
+}
+
+@layer utilities {
+  .font-display { font-family: var(--font-display); letter-spacing: 0.02em; }
+  .font-serif-i { font-family: var(--font-serif); font-style: italic; }
+
+  .gold-gradient {
+    background: linear-gradient(90deg, #c8a96e, #e8c97e, #a07840, #c8a96e);
+    background-size: 200% 100%;
+    animation: gold-shift 4s linear infinite;
+  }
+
+  .text-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--color-muted-foreground);
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gold-shift {
+  from { background-position: 0% 0%; }
+  to { background-position: 200% 0%; }
+}
+
+@keyframes float-up {
+  from { transform: scale(1.02) translateY(0); }
+  to   { transform: scale(1.07) translateY(-20px); }
+}
