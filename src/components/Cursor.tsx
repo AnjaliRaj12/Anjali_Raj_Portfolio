@@ -17,11 +17,14 @@ export function Cursor() {
     let raf = 0;
     let mx = window.innerWidth / 2;
     let my = window.innerHeight / 2;
-    let rx = mx, ry = my;
+    let rx = mx,
+      ry = my;
 
     const onMove = (e: MouseEvent) => {
-      mx = e.clientX; my = e.clientY;
-      if (dot.current) dot.current.style.transform = `translate(${mx}px, ${my}px) translate(-50%,-50%)`;
+      mx = e.clientX;
+      my = e.clientY;
+      if (dot.current)
+        dot.current.style.transform = `translate(${mx}px, ${my}px) translate(-50%,-50%)`;
       const t = e.target as HTMLElement;
       const isLink = !!t.closest("a, button, [data-cursor='hover']");
       setHover(isLink);
@@ -30,12 +33,16 @@ export function Cursor() {
     const loop = () => {
       rx += (mx - rx) * 0.18;
       ry += (my - ry) * 0.18;
-      if (ring.current) ring.current.style.transform = `translate(${rx}px, ${ry}px) translate(-50%,-50%)`;
+      if (ring.current)
+        ring.current.style.transform = `translate(${rx}px, ${ry}px) translate(-50%,-50%)`;
       raf = requestAnimationFrame(loop);
     };
     loop();
     window.addEventListener("mousemove", onMove);
-    return () => { window.removeEventListener("mousemove", onMove); cancelAnimationFrame(raf); };
+    return () => {
+      window.removeEventListener("mousemove", onMove);
+      cancelAnimationFrame(raf);
+    };
   }, [enabled]);
 
   if (!enabled) return null;

@@ -84,11 +84,31 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Anjali Raj — Data Analyst" },
       { property: "og:title", content: "Anjali Raj — Data Analyst" },
       { name: "twitter:title", content: "Anjali Raj — Data Analyst" },
-      { name: "description", content: "Anjali Raj — Data Analyst. B.Tech CSE (9.1 CGPA), Google Data Analytics certified. SQL, Python, Excel & Power BI for data visualization and business insights." },
-      { property: "og:description", content: "Anjali Raj — Data Analyst. B.Tech CSE (9.1 CGPA), Google Data Analytics certified. SQL, Python, Excel & Power BI for data visualization and business insights." },
-      { name: "twitter:description", content: "Anjali Raj — Data Analyst. B.Tech CSE (9.1 CGPA), Google Data Analytics certified. SQL, Python, Excel & Power BI for data visualization and business insights." },
-      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/d588f523-f533-44c9-a4e6-92879e793cbb" },
-      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/d588f523-f533-44c9-a4e6-92879e793cbb" },
+      {
+        name: "description",
+        content:
+          "Anjali Raj — Data Analyst. B.Tech CSE (9.1 CGPA), Google Data Analytics certified. SQL, Python, Excel & Power BI for data visualization and business insights.",
+      },
+      {
+        property: "og:description",
+        content:
+          "Anjali Raj — Data Analyst. B.Tech CSE (9.1 CGPA), Google Data Analytics certified. SQL, Python, Excel & Power BI for data visualization and business insights.",
+      },
+      {
+        name: "twitter:description",
+        content:
+          "Anjali Raj — Data Analyst. B.Tech CSE (9.1 CGPA), Google Data Analytics certified. SQL, Python, Excel & Power BI for data visualization and business insights.",
+      },
+      {
+        property: "og:image",
+        content:
+          "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/d588f523-f533-44c9-a4e6-92879e793cbb",
+      },
+      {
+        name: "twitter:image",
+        content:
+          "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/d588f523-f533-44c9-a4e6-92879e793cbb",
+      },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },

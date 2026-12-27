@@ -69,7 +69,9 @@ export function Resume() {
               </div>
             </div>
             <div className="absolute bottom-6 left-5">
-              <div className="font-display text-2xl text-foreground/90 tracking-wider">ANJALI RAJ</div>
+              <div className="font-display text-2xl text-foreground/90 tracking-wider">
+                ANJALI RAJ
+              </div>
               <div className="font-serif-i text-sm text-gold/85 mt-0.5">Data Analyst</div>
             </div>
           </div>
@@ -78,7 +80,10 @@ export function Resume() {
             <div className="text-[0.6rem] tracking-[0.22em] uppercase text-gold/80 mb-2">
               Quick Contact
             </div>
-            <a href="mailto:anjali.raj.eng@gmail.com" className="block hover:text-gold transition-colors truncate">
+            <a
+              href="mailto:anjali.raj.eng@gmail.com"
+              className="block hover:text-gold transition-colors truncate"
+            >
               ✉ anjali.raj.eng@gmail.com
             </a>
             <a href="tel:+918936833463" className="block hover:text-gold transition-colors">
@@ -100,7 +105,9 @@ export function Resume() {
             >
               ⌥ github.com/AnjaliRaj12
             </a>
-            <div className="text-foreground/70">◎ Jaipur, Rajasthan · Open to Relocation &amp; Remote</div>
+            <div className="text-foreground/70">
+              ◎ Jaipur, Rajasthan · Open to Relocation &amp; Remote
+            </div>
           </div>
         </aside>
       </div>

@@ -26,7 +26,7 @@ const primaryProjects: Project[] = [
     techs: ["Excel", "MySQL", "Python", "Pandas", "Matplotlib", "Power BI", "DAX"],
     bar: "linear-gradient(90deg, #c8a96e, #e8c97e)",
     glow: "oklch(0.74 0.09 80 / 0.22)",
-    link: "https://github.com/AnjaliRaj12/ecommerce-sales-analytics",
+    link: "https://github.com/AnjaliRaj12/E-commerce-Analytics-Dashboard-Project",
     techTone: "gold",
   },
   {
@@ -49,7 +49,7 @@ const primaryProjects: Project[] = [
 const sideProject = {
   title: "Navix — Transport Fare Comparison Platform",
   stack: "Next.js · React · TypeScript",
-  link: "https://github.com/AnjaliRaj12",
+  link: "https://navix-app-five.vercel.app",
 };
 
 export function Projects() {
@@ -75,7 +75,9 @@ export function Projects() {
           >
             <div
               className="absolute -inset-px opacity-0 group-hover:opacity-100 transition-opacity blur-2xl -z-10"
-              style={{ background: `radial-gradient(circle at 30% 0%, ${p.glow}, transparent 60%)` }}
+              style={{
+                background: `radial-gradient(circle at 30% 0%, ${p.glow}, transparent 60%)`,
+              }}
             />
             <div className="h-[3px]" style={{ background: p.bar }} />
             <div className="p-7 md:p-9">
@@ -86,7 +88,10 @@ export function Projects() {
               <p className="mt-4 text-sm text-foreground/80 leading-relaxed">{p.desc}</p>
               <ul className="mt-5 space-y-2.5">
                 {p.feats.map((f) => (
-                  <li key={f} className="flex gap-2 text-[0.78rem] text-foreground/85 leading-relaxed">
+                  <li
+                    key={f}
+                    className="flex gap-2 text-[0.78rem] text-foreground/85 leading-relaxed"
+                  >
                     <span className="text-gold mt-0.5">▸</span>
                     <span>{f}</span>
                   </li>
@@ -135,9 +140,7 @@ export function Projects() {
               Side Project
             </span>
             <span className="h-4 w-px bg-border" />
-            <span className="text-[0.82rem] text-foreground/85 truncate">
-              {sideProject.title}
-            </span>
+            <span className="text-[0.82rem] text-foreground/85 truncate">{sideProject.title}</span>
             <span className="hidden md:inline text-[0.65rem] font-serif-i text-muted-foreground truncate">
               — {sideProject.stack}
             </span>

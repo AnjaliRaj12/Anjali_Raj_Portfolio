@@ -16,17 +16,11 @@ function OrigamiPlane({ trail }: { trail: React.MutableRefObject<THREE.Vector3[]
     const g = new THREE.BufferGeometry();
     const verts = new Float32Array([
       // body top
-      0, 0, 0.6,
-      -0.5, 0, -0.4,
-      0, 0.05, -0.2,
+      0, 0, 0.6, -0.5, 0, -0.4, 0, 0.05, -0.2,
       // body bottom
-      0, 0, 0.6,
-      0, 0.05, -0.2,
-      0.5, 0, -0.4,
+      0, 0, 0.6, 0, 0.05, -0.2, 0.5, 0, -0.4,
       // tail fold
-      0, 0.05, -0.2,
-      -0.15, 0.18, -0.45,
-      0.15, 0.18, -0.45,
+      0, 0.05, -0.2, -0.15, 0.18, -0.45, 0.15, 0.18, -0.45,
     ]);
     g.setAttribute("position", new THREE.BufferAttribute(verts, 3));
     g.computeVertexNormals();

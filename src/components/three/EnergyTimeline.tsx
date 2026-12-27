@@ -57,8 +57,7 @@ function LightColumn() {
 
   useFrame((state) => {
     if (matRef.current) {
-      (matRef.current.uniforms.uTime as { value: number }).value =
-        state.clock.elapsedTime;
+      (matRef.current.uniforms.uTime as { value: number }).value = state.clock.elapsedTime;
     }
   });
 
@@ -91,9 +90,7 @@ function RisingParticles() {
 
   useFrame((state, delta) => {
     if (!pointsRef.current) return;
-    const attr = pointsRef.current.geometry.getAttribute(
-      "position",
-    ) as THREE.BufferAttribute;
+    const attr = pointsRef.current.geometry.getAttribute("position") as THREE.BufferAttribute;
     const arr = attr.array as Float32Array;
     const t = state.clock.elapsedTime;
     for (let i = 0; i < PARTICLE_COUNT; i++) {
@@ -101,7 +98,7 @@ function RisingParticles() {
       if (y > COLUMN_HALF) y = -COLUMN_HALF;
       arr[i * 3 + 1] = y;
       // gentle horizontal sway
-      const baseX = ((i / PARTICLE_COUNT) - 0.5) * 2.2;
+      const baseX = (i / PARTICLE_COUNT - 0.5) * 2.2;
       arr[i * 3] = baseX + Math.sin(t * 0.3 + drift[i]) * 0.15;
     }
     attr.needsUpdate = true;

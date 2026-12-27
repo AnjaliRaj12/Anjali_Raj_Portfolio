@@ -108,16 +108,28 @@
   }
 
   @media (hover: hover) and (pointer: fine) {
-    body { cursor: none; }
+    body {
+      cursor: none;
+    }
   }
 
-  ::-webkit-scrollbar { width: 3px; }
-  ::-webkit-scrollbar-thumb { background: oklch(0.74 0.09 80 / 0.3); }
+  ::-webkit-scrollbar {
+    width: 3px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(0.74 0.09 80 / 0.3);
+  }
 }
 
 @layer utilities {
-  .font-display { font-family: var(--font-display); letter-spacing: 0.02em; }
-  .font-serif-i { font-family: var(--font-serif); font-style: italic; }
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: 0.02em;
+  }
+  .font-serif-i {
+    font-family: var(--font-serif);
+    font-style: italic;
+  }
 
   .gold-gradient {
     background: linear-gradient(90deg, #c8a96e, #e8c97e, #a07840, #c8a96e);
@@ -135,7 +147,9 @@
   .reveal {
     opacity: 0;
     transform: translateY(28px);
-    transition: opacity 0.8s ease, transform 0.8s ease;
+    transition:
+      opacity 0.8s ease,
+      transform 0.8s ease;
   }
   .reveal.in {
     opacity: 1;
@@ -144,11 +158,19 @@
 }
 
 @keyframes gold-shift {
-  from { background-position: 0% 0%; }
-  to { background-position: 200% 0%; }
+  from {
+    background-position: 0% 0%;
+  }
+  to {
+    background-position: 200% 0%;
+  }
 }
 
 @keyframes float-up {
-  from { transform: scale(1.02) translateY(0); }
-  to   { transform: scale(1.07) translateY(-20px); }
+  from {
+    transform: scale(1.02) translateY(0);
+  }
+  to {
+    transform: scale(1.07) translateY(-20px);
+  }
 }

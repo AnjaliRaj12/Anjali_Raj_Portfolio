@@ -58,7 +58,6 @@ const stats = [
   { value: "150+", label: "DSA Problems", sub: "Solved in C++" },
 ];
 
-
 const toneStyles = {
   gold: { dot: "#e8c97e", ring: "rgba(232,201,126,0.45)", text: "text-gold" },
   teal: { dot: "#7eb8a4", ring: "rgba(126,184,164,0.45)", text: "text-teal" },
@@ -104,11 +103,14 @@ export function Timeline() {
       <div className="relative max-w-6xl mx-auto mt-24 grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-10">
         <div className="reveal">
           <div className="text-eyebrow text-gold/80">Chapter I</div>
-          <h3 className="font-display text-4xl md:text-5xl mt-2">EDUCATION &amp;
-            <br /><em className="font-serif-i text-gold not-italic">Credentials</em>
+          <h3 className="font-display text-4xl md:text-5xl mt-2">
+            EDUCATION &amp;
+            <br />
+            <em className="font-serif-i text-gold not-italic">Credentials</em>
           </h3>
           <p className="text-[0.78rem] text-muted-foreground mt-4 leading-relaxed">
-            A continuous arc from CBSE boards through B.Tech CSE, with self-driven certifications along the way.
+            A continuous arc from CBSE boards through B.Tech CSE, with self-driven certifications
+            along the way.
           </p>
         </div>
 
@@ -169,19 +171,14 @@ export function Timeline() {
                   <h4 className="mt-2 font-display text-2xl md:text-3xl tracking-wide">
                     {m.title}
                   </h4>
-                  <div className={`mt-1.5 text-[0.78rem] font-serif-i ${tone.text}`}>
-                    {m.org}
-                  </div>
-                  <p className="mt-3 text-[0.82rem] text-foreground/85 leading-relaxed">
-                    {m.desc}
-                  </p>
+                  <div className={`mt-1.5 text-[0.78rem] font-serif-i ${tone.text}`}>{m.org}</div>
+                  <p className="mt-3 text-[0.82rem] text-foreground/85 leading-relaxed">{m.desc}</p>
                 </article>
               </div>
             );
           })}
         </div>
       </div>
-
     </section>
   );
 }

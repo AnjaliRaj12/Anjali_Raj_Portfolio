@@ -5,7 +5,7 @@
 **An animated, 3D personal portfolio for a data-focused Computer Science student.**
 SQL · Python · Power BI · Excel · Growth Analytics
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-animatedportfolio.lovable.app-c8a96e?style=for-the-badge&logo=googlechrome&logoColor=white)](https://animatedportfolio.lovable.app/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-anjali--raj--portfolio.vercel.app-c8a96e?style=for-the-badge&logo=googlechrome&logoColor=white)](https://anjali-raj-portfolio.vercel.app/)
 
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
@@ -13,8 +13,11 @@ SQL · Python · Power BI · Excel · Growth Analytics
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
 ![Three.js](https://img.shields.io/badge/Three.js-WebGL-000000?logo=threedotjs&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-blue)
+[![CI](https://github.com/AnjaliRaj12/Anjali_Raj_Portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/AnjaliRaj12/Anjali_Raj_Portfolio/actions/workflows/ci.yml)
 
-<a href="https://animatedportfolio.lovable.app/"><img src="docs/screenshots/hero.jpg" alt="Portfolio hero section" width="860" /></a>
+**[🌐 View live portfolio](https://anjali-raj-portfolio.vercel.app/)** · [Projects](#featured-projects) · [Run locally](#run-locally) · [Contact](#contact)
+
+<a href="https://anjali-raj-portfolio.vercel.app/"><img src="docs/screenshots/hero.jpg" alt="Portfolio hero section" width="860" /></a>
 
 </div>
 
@@ -22,11 +25,11 @@ SQL · Python · Power BI · Excel · Growth Analytics
 
 ## About
 
-This is the source code of my personal portfolio website. It introduces who I am, shows my skills and education, presents my two main projects, lets visitors preview and download my résumé, and makes it easy to get in touch.
+This is the source code of my personal portfolio website. It introduces who I am, shows my skills and education, presents my main projects, lets visitors preview and download my résumé, and makes it easy to get in touch.
 
 I am a final-year B.Tech Computer Science student (CGPA 9.1/10, Arya College of Engineering & IT, Jaipur, graduating 2027) with a Google Data Analytics Professional Certificate. I enjoy turning data into clear business insights and building small tools that solve real problems.
 
-**Live site:** https://animatedportfolio.lovable.app/
+**Live site:** https://anjali-raj-portfolio.vercel.app/
 
 ## Highlights
 
@@ -52,21 +55,21 @@ I am a final-year B.Tech Computer Science student (CGPA 9.1/10, Arya College of 
 
 ## Featured projects
 
-| Project | What it is | Tech |
-|---|---|---|
-| [**E-Commerce Sales & Customer Analytics**](https://github.com/AnjaliRaj12/ecommerce-sales-analytics) | End-to-end analysis of 99K+ Brazilian e-commerce orders: cleaning, SQL, Python EDA and an interactive Power BI dashboard. | Excel, MySQL, Python, Pandas, Matplotlib, Power BI, DAX |
-| [**SmartContext**](https://github.com/AnjaliRaj12/SmartContext-Extension) | Chrome extension that saves and restores tabs, scroll positions and text highlights, with an optional local FastAPI backend. | JavaScript, Chrome APIs (Manifest V3), Python, FastAPI |
+| Project                                                                                                            | What it is                                                                                                                   | Tech                                                    |
+| ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| [**E-Commerce Sales & Customer Analytics**](https://github.com/AnjaliRaj12/E-commerce-Analytics-Dashboard-Project) | End-to-end analysis of 99K+ Brazilian e-commerce orders: cleaning, SQL, Python EDA and an interactive Power BI dashboard.    | Excel, MySQL, Python, Pandas, Matplotlib, Power BI, DAX |
+| [**SmartContext**](https://github.com/AnjaliRaj12/SmartContext-Extension)                                          | Chrome extension that saves and restores tabs, scroll positions and text highlights, with an optional local FastAPI backend. | JavaScript, Chrome APIs (Manifest V3), Python, FastAPI  |
+| [**Navix**](https://navix-app-five.vercel.app)                                                                     | Side project: a transport fare comparison platform.                                                                          | Next.js, React, TypeScript                              |
 
 ## Tech stack
 
-| Area | Tools |
-|---|---|
-| Framework | [TanStack Start](https://tanstack.com/start) and TanStack Router, React 19, TypeScript |
-| Build | Vite 7 |
-| Styling | Tailwind CSS 4, tw-animate-css, shadcn/ui (Radix UI primitives) |
-| 3D and motion | Three.js, React Three Fiber, drei, postprocessing, Framer Motion |
-| Icons and forms | Lucide, React Hook Form, Zod |
-| Code quality | ESLint, Prettier |
+| Area          | Tools                                                                                  |
+| ------------- | -------------------------------------------------------------------------------------- |
+| Framework     | [TanStack Start](https://tanstack.com/start) and TanStack Router, React 19, TypeScript |
+| Build         | Vite 7, Nitro                                                                          |
+| Styling       | Tailwind CSS 4, tw-animate-css                                                         |
+| 3D and motion | Three.js, React Three Fiber, CSS animations                                            |
+| Code quality  | ESLint, Prettier, GitHub Actions                                                       |
 
 The project was scaffolded with [Lovable](https://lovable.dev) and then customised.
 
@@ -74,12 +77,12 @@ The project was scaffolded with [Lovable](https://lovable.dev) and then customis
 
 ```
 .
+├── .github/workflows/          # CI: lint and build
 ├── public/                     # favicon
 ├── src/
 │   ├── assets/                 # résumé PDF, résumé preview, portrait
 │   ├── components/
 │   │   ├── three/              # WebGL scenes (hero, skills, projects, timeline, résumé, contact)
-│   │   ├── ui/                 # shadcn/ui components
 │   │   ├── Intro.tsx           # particle intro animation
 │   │   ├── Hero.tsx
 │   │   ├── Skills.tsx
@@ -90,7 +93,7 @@ The project was scaffolded with [Lovable](https://lovable.dev) and then customis
 │   │   ├── Nav.tsx
 │   │   └── Cursor.tsx
 │   ├── routes/                 # TanStack Router routes (__root, index)
-│   ├── hooks/ · lib/           # helpers
+│   ├── lib/                    # helpers
 │   ├── router.tsx · server.ts · start.ts
 │   └── styles.css              # theme tokens and global styles
 ├── docs/screenshots/           # images used in this README
@@ -101,30 +104,24 @@ The project was scaffolded with [Lovable](https://lovable.dev) and then customis
 
 ## Run locally
 
-You need [Node.js 20+](https://nodejs.org) (or [Bun](https://bun.sh)).
+You need [Node.js 22.12+](https://nodejs.org).
 
 ```bash
 git clone https://github.com/AnjaliRaj12/Anjali_Raj_Portfolio.git
 cd Anjali_Raj_Portfolio
-
-# with Bun (the lockfile in this repo is bun.lock)
-bun install
-bun run dev
-
-# or with npm
 npm install
 npm run dev
 ```
 
-Open the local address shown in the terminal (usually `http://localhost:5173`).
+Open the local address shown in the terminal.
 
-| Command | What it does |
-|---|---|
-| `bun run dev` | Start the development server |
-| `bun run build` | Create a production build |
-| `bun run preview` | Preview the production build |
-| `bun run lint` | Check code style with ESLint |
-| `bun run format` | Format code with Prettier |
+| Command           | What it does                 |
+| ----------------- | ---------------------------- |
+| `npm run dev`     | Start the development server |
+| `npm run build`   | Create a production build    |
+| `npm run preview` | Preview the production build |
+| `npm run lint`    | Check code style with ESLint |
+| `npm run format`  | Format code with Prettier    |
 
 ## What I learned
 

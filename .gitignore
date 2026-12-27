@@ -31,5 +31,8 @@ dist-ssr
 *.sln
 *.sw?
 
-# Local
-package-lock.json
+
+# Environment
+.env
+.env.*
+!.env.example

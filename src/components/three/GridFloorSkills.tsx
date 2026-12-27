@@ -39,7 +39,8 @@ function GridFloor() {
         transparent
         depthWrite={false}
         vertexShader={`void main(){ gl_Position = vec4(position,1.0); }`}
-        fragmentShader={/* glsl */ `
+        fragmentShader={
+          /* glsl */ `
           uniform float uTime;
           uniform vec2 uMouse;
           uniform vec2 uRes;
@@ -66,7 +67,8 @@ function GridFloor() {
             // very dark base
             gl_FragColor = vec4(col, grid * (0.5 + hot*0.4));
           }
-        `}
+        `
+        }
       />
     </mesh>
   );

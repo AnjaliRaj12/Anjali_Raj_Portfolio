@@ -91,7 +91,8 @@ function DriftParticles({ count = 220 }: { count?: number }) {
 
   useFrame((_, dt) => {
     if (!pts.current) return;
-    const arr = (pts.current.geometry.attributes.position as THREE.BufferAttribute).array as Float32Array;
+    const arr = (pts.current.geometry.attributes.position as THREE.BufferAttribute)
+      .array as Float32Array;
     for (let i = 0; i < count; i++) {
       arr[i * 3 + 1] += speeds[i] * dt;
       if (arr[i * 3 + 1] > 5) arr[i * 3 + 1] = -5;

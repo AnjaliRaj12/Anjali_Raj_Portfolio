@@ -33,10 +33,7 @@ export function Scene({
 
   useEffect(() => {
     if (!active || !wrap.current) return;
-    const io = new IntersectionObserver(
-      ([e]) => setVisible(e.isIntersecting),
-      { threshold: 0.01 },
-    );
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.01 });
     io.observe(wrap.current);
     return () => io.disconnect();
   }, [active]);

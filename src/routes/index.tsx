@@ -22,12 +22,14 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Anjali Raj — Data Analyst" },
       {
         property: "og:description",
-        content: "Anjali Raj — Data Analyst. B.Tech CSE (9.1 CGPA), Google Data Analytics certified. SQL, Python, Excel & Power BI for data visualization and business insights.",
+        content:
+          "Anjali Raj — Data Analyst. B.Tech CSE (9.1 CGPA), Google Data Analytics certified. SQL, Python, Excel & Power BI for data visualization and business insights.",
       },
       { name: "twitter:title", content: "Anjali Raj — Data Analyst" },
       {
         name: "twitter:description",
-        content: "Anjali Raj — Data Analyst. B.Tech CSE (9.1 CGPA), Google Data Analytics certified. SQL, Python, Excel & Power BI for data visualization and business insights.",
+        content:
+          "Anjali Raj — Data Analyst. B.Tech CSE (9.1 CGPA), Google Data Analytics certified. SQL, Python, Excel & Power BI for data visualization and business insights.",
       },
     ],
   }),

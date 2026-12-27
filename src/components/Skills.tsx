@@ -86,15 +86,13 @@ export function Skills() {
         <div
           className="absolute -top-40 left-1/2 -translate-x-1/2 w-[80vw] h-[80vw] max-w-[1100px] max-h-[1100px] rounded-full opacity-40 blur-3xl"
           style={{
-            background:
-              "radial-gradient(circle, oklch(0.74 0.09 80 / 0.14), transparent 65%)",
+            background: "radial-gradient(circle, oklch(0.74 0.09 80 / 0.14), transparent 65%)",
           }}
         />
         <div
           className="absolute bottom-0 right-0 w-[45vw] h-[45vw] max-w-[700px] max-h-[700px] rounded-full opacity-30 blur-3xl"
           style={{
-            background:
-              "radial-gradient(circle, oklch(0.72 0.06 190 / 0.12), transparent 70%)",
+            background: "radial-gradient(circle, oklch(0.72 0.06 190 / 0.12), transparent 70%)",
           }}
         />
         <div
@@ -103,8 +101,7 @@ export function Skills() {
             backgroundImage:
               "linear-gradient(oklch(0.74 0.09 80) 1px, transparent 1px), linear-gradient(90deg, oklch(0.74 0.09 80) 1px, transparent 1px)",
             backgroundSize: "80px 80px",
-            maskImage:
-              "radial-gradient(ellipse at center, black 40%, transparent 80%)",
+            maskImage: "radial-gradient(ellipse at center, black 40%, transparent 80%)",
           }}
         />
       </div>
@@ -115,8 +112,8 @@ export function Skills() {
           SKILLS &amp; <em className="font-serif-i text-gold not-italic">Stack.</em>
         </h2>
         <p className="mt-4 text-[0.82rem] text-muted-foreground max-w-xl leading-relaxed">
-          The analyst's toolkit — from raw SQL and Python wrangling to polished
-          Power BI dashboards that drive decisions.
+          The analyst's toolkit — from raw SQL and Python wrangling to polished Power BI dashboards
+          that drive decisions.
         </p>
       </div>
 
@@ -131,9 +128,7 @@ export function Skills() {
             <span className="absolute top-0 right-0 w-px h-10 bg-gradient-to-b from-gold/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
 
             <div className="flex items-baseline justify-between mb-7">
-              <div className="text-[0.65rem] tracking-[0.22em] uppercase text-gold/80">
-                {g.cat}
-              </div>
+              <div className="text-[0.65rem] tracking-[0.22em] uppercase text-gold/80">{g.cat}</div>
               <div className="font-display text-2xl text-gold/20 leading-none">
                 {String(i + 1).padStart(2, "0")}
               </div>

@@ -13,23 +13,31 @@ export function Intro() {
   useEffect(() => {
     if (typeof window === "undefined") return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) { setDone(true); return; }
+    if (reduced) {
+      setDone(true);
+      return;
+    }
 
     const cv = canvas.current!;
     const ctx = cv.getContext("2d")!;
     let W = (cv.width = window.innerWidth);
     let H = (cv.height = window.innerHeight);
-    const onResize = () => { W = cv.width = window.innerWidth; H = cv.height = window.innerHeight; };
+    const onResize = () => {
+      W = cv.width = window.innerWidth;
+      H = cv.height = window.innerHeight;
+    };
     window.addEventListener("resize", onResize);
 
     // Sample target positions from rendered text
     const off = document.createElement("canvas");
-    off.width = W; off.height = H;
+    off.width = W;
+    off.height = H;
     const oc = off.getContext("2d")!;
     const fs = Math.min(W * 0.18, 280);
     oc.fillStyle = "#fff";
     oc.font = `${fs}px "Bebas Neue", sans-serif`;
-    oc.textAlign = "center"; oc.textBaseline = "middle";
+    oc.textAlign = "center";
+    oc.textBaseline = "middle";
     oc.fillText("ANJALI RAJ", W / 2, H / 2);
     const img = oc.getImageData(0, 0, W, H).data;
 
@@ -49,8 +57,10 @@ export function Intro() {
       parts.push({
         x: Math.random() * W,
         y: Math.random() * H,
-        tx: t.x, ty: t.y,
-        vx: 0, vy: 0,
+        tx: t.x,
+        ty: t.y,
+        vx: 0,
+        vy: 0,
         size: 0.6 + Math.random() * 1.4,
       });
     }
@@ -61,7 +71,10 @@ export function Intro() {
 
     function frame(now: number) {
       const elapsed = now - tStart;
-      if (stage === "form" && elapsed > 2200) { stage = "hold"; setHideName(false); }
+      if (stage === "form" && elapsed > 2200) {
+        stage = "hold";
+        setHideName(false);
+      }
       if (stage === "hold" && elapsed > 3200) {
         stage = "explode";
         for (const p of parts) {
@@ -71,7 +84,10 @@ export function Intro() {
           p.vy = Math.sin(a) * s;
         }
       }
-      if (stage === "explode" && elapsed > 4400) { finish(); return; }
+      if (stage === "explode" && elapsed > 4400) {
+        finish();
+        return;
+      }
 
       ctx.fillStyle = "rgba(0,0,0,0.22)";
       ctx.fillRect(0, 0, W, H);
@@ -79,11 +95,13 @@ export function Intro() {
 
       for (const p of parts) {
         if (stage === "form" || stage === "hold") {
-          const dx = p.tx - p.x, dy = p.ty - p.y;
+          const dx = p.tx - p.x,
+            dy = p.ty - p.y;
           p.vx = (p.vx + dx * 0.012) * 0.82;
           p.vy = (p.vy + dy * 0.012) * 0.82;
         }
-        p.x += p.vx; p.y += p.vy;
+        p.x += p.vx;
+        p.y += p.vy;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         ctx.fill();
@@ -120,10 +138,14 @@ export function Intro() {
       style={{ animation: "fade-in 0.4s ease" }}
     >
       <canvas ref={canvas} className="absolute inset-0 h-full w-full" />
-      <div className={`relative z-10 text-center transition-opacity duration-500 ${hideName ? "opacity-0" : "opacity-100"}`}>
+      <div
+        className={`relative z-10 text-center transition-opacity duration-500 ${hideName ? "opacity-0" : "opacity-100"}`}
+      >
         <div className="text-eyebrow text-gold/70 mb-6">Introducing</div>
         <div className="font-display text-[clamp(4rem,15vw,14rem)] leading-[0.88]">
-          ANJALI<br />RAJ
+          ANJALI
+          <br />
+          RAJ
         </div>
         <div className="font-serif-i text-[clamp(0.95rem,1.8vw,1.25rem)] text-foreground/70 mt-3">
           Data Analyst

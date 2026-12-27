@@ -32,7 +32,8 @@ export function Contact() {
         SOMETHING <em className="font-serif-i text-gold not-italic">Great?</em>
       </h2>
       <p className="reveal relative font-serif-i text-lg text-muted-foreground mt-6">
-        Open to internships, full-time roles &amp; exciting collaborations · Jaipur · Open to relocation &amp; remote.
+        Open to internships, full-time roles &amp; exciting collaborations · Jaipur · Open to
+        relocation &amp; remote.
       </p>
 
       <div className="reveal relative mt-10 flex flex-wrap items-center justify-center gap-3">

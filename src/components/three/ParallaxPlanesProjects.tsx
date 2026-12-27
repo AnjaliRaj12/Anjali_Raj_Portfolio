@@ -25,8 +25,7 @@ function Cards() {
 
     // scroll → push cluster deeper
     if (typeof window !== "undefined") {
-      const t =
-        window.scrollY / (document.body.scrollHeight - window.innerHeight + 1);
+      const t = window.scrollY / (document.body.scrollHeight - window.innerHeight + 1);
       scroll.current += (t - scroll.current) * 0.06;
       group.current.position.z = -scroll.current * 1.2;
     }

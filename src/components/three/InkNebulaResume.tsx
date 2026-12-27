@@ -83,13 +83,7 @@ function Embers() {
 
   return (
     <points ref={ref} geometry={geo}>
-      <pointsMaterial
-        color={0xe8c97e}
-        size={0.035}
-        transparent
-        opacity={0.7}
-        sizeAttenuation
-      />
+      <pointsMaterial color={0xe8c97e} size={0.035} transparent opacity={0.7} sizeAttenuation />
     </points>
   );
 }
