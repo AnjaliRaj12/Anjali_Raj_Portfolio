@@ -12,4 +12,9 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  vite: {
+    server: {
+      allowedHosts: ["ga4-project-card-swipe-row-portfolio-4207033f7194db3c.v0.build"],
+    },
+  },
 });
